@@ -1,3 +1,5 @@
+import { parseSheetDate } from "./maintenance";
+
 export interface Site {
   id: number | null,
   act: number | null,
@@ -18,8 +20,11 @@ export interface Site {
   benchStatus: BenchStatus,
   benchLength: number | null,
   benchImageUrl: string | null,
+  checkedLast: Date | null,
+  checkedStatus: CheckedStatus | null,
 }
 export type BenchStatus = 'Good' | 'Attention Needed' | 'Replaced' | 'Retrieved' | 'Destroyed' | 'Removed' | 'Proposed';
+export type CheckedStatus = 'Good' | 'Needs Attention';
 
 export interface News {
   url: string,
@@ -63,6 +68,8 @@ export const getSites: () => Promise<Site[]> = () => cachedSites = cachedSites ?
         benchStatus: (row[headIdx['BENCH STATUS']!] || "Proposed") as BenchStatus,
         benchLength: +row[headIdx['LENGTH']!]! || null,
         benchImageUrl: row[headIdx['IMAGES']!]! || null,
+        checkedLast: parseSheetDate(row[headIdx['CHECKED LAST']!]),
+        checkedStatus: (row[headIdx['CHECKED STATUS']!] || null) as CheckedStatus | null,
       };
 
       return {
