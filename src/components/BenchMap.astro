@@ -240,11 +240,15 @@ const sites = await getSites();
           }
           popupDiv.appendChild(h3);
           popupDiv.appendChild(p);
-          if (site.checkedLast) {
+          if (site.checkedLast || site.checkedStatus) {
             const checked = document.createElement("p");
-            checked.innerText = `Last checked: ${formatCheckedLast(new Date(String(site.checkedLast)))}`;
-            if (site.checkedStatus) {
-              checked.innerText += ` (${site.checkedStatus})`;
+            if (site.checkedLast) {
+              checked.innerText = `Last checked: ${formatCheckedLast(new Date(String(site.checkedLast)))}`;
+              if (site.checkedStatus) {
+                checked.innerText += ` (${site.checkedStatus})`;
+              }
+            } else {
+              checked.innerText = `Checked status: ${site.checkedStatus}`;
             }
             popupDiv.appendChild(checked);
           }

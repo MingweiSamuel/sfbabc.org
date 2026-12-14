@@ -115,3 +115,13 @@ export function formatCheckedLast(date: Date, now = new Date()): string {
   const days = Math.floor(hours / 24);
   return `${days} ${1 === days ? "day" : "days"} ago`;
 }
+
+export function formatSheetDate(date: Date): string {
+  const parts = Object.fromEntries(
+    pacificDateTime
+      .formatToParts(date)
+      .filter(({ type }) => "literal" !== type)
+      .map(({ type, value }) => [type, value]),
+  );
+  return `${parts.year}-${parts.month!.padStart(2, "0")}-${parts.day!.padStart(2, "0")}T${parts.hour!.padStart(2, "0")}:${parts.minute!.padStart(2, "0")}:${parts.second!.padStart(2, "0")}`;
+}
