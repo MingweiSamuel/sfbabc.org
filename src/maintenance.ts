@@ -94,6 +94,23 @@ export function parseSheetDate(value: string | undefined): Date | null {
     timestamp += wallTime - representedWallTime;
   }
 
+  const finalParts = Object.fromEntries(
+    pacificDateTime
+      .formatToParts(timestamp)
+      .filter(({ type }) => "literal" !== type)
+      .map(({ type, value }) => [type, +value]),
+  );
+  if (
+    Number(finalParts.year) !== dateParts.year ||
+    Number(finalParts.month) !== dateParts.month ||
+    Number(finalParts.day) !== dateParts.day ||
+    Number(finalParts.hour) !== dateParts.hour ||
+    Number(finalParts.minute) !== dateParts.minute ||
+    Number(finalParts.second) !== dateParts.second
+  ) {
+    return null;
+  }
+
   const date = new Date(timestamp);
   return Number.isNaN(date.getTime()) ? null : date;
 }
