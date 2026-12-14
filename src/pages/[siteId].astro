@@ -227,7 +227,7 @@ const localImage = getLocalImage(site.benchImageUrl);
 </style>
 
 <script>
-  import { formatCheckedLast, formatSheetDate } from "../maintenance";
+  import { formatCheckedLast } from "../maintenance";
 
   const now = new Date();
 
@@ -238,6 +238,6 @@ const localImage = getLocalImage(site.benchImageUrl);
   const upkeepAnchor = document.getElementById("upkeep-link")! as HTMLAnchorElement;
   const upkeepUrl = new URL(import.meta.env.PUBLIC_FORM_UPKEEP);
   upkeepUrl.searchParams.append("entry.2039536821", upkeepAnchor.dataset.siteId!);
-  upkeepUrl.searchParams.append("entry.154209678", formatSheetDate(now));
+  upkeepUrl.searchParams.append("entry.154209678", now.toISOString());
   upkeepAnchor.href = upkeepUrl.toString();
 </script>
