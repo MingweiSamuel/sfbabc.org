@@ -25,7 +25,6 @@ const sites = await getSites();
   import { Hsluv } from "hsluv";
   import type { BenchStatus, Site } from "../data";
   import { darkMode } from "../browser";
-  import { formatCheckedLast } from "../maintenance";
   import { MAX_BOUNDS, MAX_ZOOM } from "../pages/tile/[d].[z].[x].[yr].png";
 
   function hsluvToHex(h: number, s: number, l: number): string {
@@ -240,18 +239,6 @@ const sites = await getSites();
           }
           popupDiv.appendChild(h3);
           popupDiv.appendChild(p);
-          if (site.checkedLast || site.checkedStatus) {
-            const checked = document.createElement("p");
-            if (site.checkedLast) {
-              checked.innerText = `Last checked: ${formatCheckedLast(new Date(String(site.checkedLast)))}`;
-              if (site.checkedStatus) {
-                checked.innerText += ` (${site.checkedStatus})`;
-              }
-            } else {
-              checked.innerText = `Checked status: ${site.checkedStatus}`;
-            }
-            popupDiv.appendChild(checked);
-          }
         }
 
         const popup = marker.bindPopup(popupDiv);

@@ -3,7 +3,6 @@ import { Image } from "astro:assets";
 import Page from "../layouts/Page.astro";
 import type { GetStaticPaths } from "astro";
 import { getSites, getSite } from "../data";
-import { formatCheckedLast } from "../maintenance";
 import BenchMap from "../components/BenchMap.astro";
 
 // Pre-import all local bench images downloaded from R2
@@ -35,6 +34,12 @@ export const getStaticPaths = (async () => {
 const { siteId } = Astro.params;
 const site = (await getSite(+siteId))!;
 const localImage = getLocalImage(site.benchImageUrl);
+const checkedLast = site.checkedLast?.toLocaleDateString("en-US", {
+  timeZone: "America/Los_Angeles",
+  year: "numeric",
+  month: "short",
+  day: "numeric",
+});
 ---
 
 <Page title={site.name} ogImage={site.benchImageUrl}>
@@ -67,15 +72,10 @@ const localImage = getLocalImage(site.benchImageUrl);
   <ul>
     <li>Status: {site.benchStatus}</li>
     {
-      site.checkedLast && (
+      site.checkedLast && checkedLast && (
         <li>
           Last checked:{" "}
-          <time
-            datetime={site.checkedLast.toISOString()}
-            data-checked-last
-          >
-            {formatCheckedLast(site.checkedLast)}
-          </time>
+          <time datetime={site.checkedLast.toISOString()}>{checkedLast} PT</time>
         </li>
       )
     }
@@ -227,13 +227,7 @@ const localImage = getLocalImage(site.benchImageUrl);
 </style>
 
 <script>
-  import { formatCheckedLast } from "../maintenance";
-
   const now = new Date();
-
-  for (const time of document.querySelectorAll<HTMLTimeElement>("[data-checked-last]")) {
-    time.textContent = formatCheckedLast(new Date(time.dateTime));
-  }
 
   const upkeepAnchor = document.getElementById("upkeep-link")! as HTMLAnchorElement;
   const upkeepUrl = new URL(import.meta.env.PUBLIC_FORM_UPKEEP);

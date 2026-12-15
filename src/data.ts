@@ -1,5 +1,3 @@
-import { parseSheetDate } from "./maintenance";
-
 export interface Site {
   id: number | null,
   act: number | null,
@@ -25,6 +23,12 @@ export interface Site {
 }
 export type BenchStatus = 'Good' | 'Attention Needed' | 'Replaced' | 'Retrieved' | 'Destroyed' | 'Removed' | 'Proposed';
 export type CheckedStatus = 'Good' | 'Needs Attention';
+
+function parseSheetDate(value: string | undefined): Date | null {
+  if (!value) return null;
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? null : date;
+}
 
 export interface News {
   url: string,
