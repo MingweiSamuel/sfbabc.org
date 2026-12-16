@@ -18,8 +18,17 @@ export interface Site {
   benchStatus: BenchStatus,
   benchLength: number | null,
   benchImageUrl: string | null,
+  checkedLast: Date | null,
+  checkedStatus: CheckedStatus | null,
 }
 export type BenchStatus = 'Good' | 'Attention Needed' | 'Replaced' | 'Retrieved' | 'Destroyed' | 'Removed' | 'Proposed';
+export type CheckedStatus = 'Good' | 'Needs Attention';
+
+function parseSheetDate(value: string | undefined): Date | null {
+  if (!value) return null;
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? null : date;
+}
 
 export interface News {
   url: string,
@@ -63,6 +72,8 @@ export const getSites: () => Promise<Site[]> = () => cachedSites = cachedSites ?
         benchStatus: (row[headIdx['BENCH STATUS']!] || "Proposed") as BenchStatus,
         benchLength: +row[headIdx['LENGTH']!]! || null,
         benchImageUrl: row[headIdx['IMAGES']!]! || null,
+        checkedLast: parseSheetDate(row[headIdx['CHECKED LAST']!]),
+        checkedStatus: (row[headIdx['CHECKED STATUS']!] || null) as CheckedStatus | null,
       };
 
       return {

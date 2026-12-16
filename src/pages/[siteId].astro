@@ -34,6 +34,12 @@ export const getStaticPaths = (async () => {
 const { siteId } = Astro.params;
 const site = (await getSite(+siteId))!;
 const localImage = getLocalImage(site.benchImageUrl);
+const checkedLast = site.checkedLast?.toLocaleDateString("en-US", {
+  timeZone: "America/Los_Angeles",
+  year: "numeric",
+  month: "short",
+  day: "numeric",
+});
 ---
 
 <Page title={site.name} ogImage={site.benchImageUrl}>
@@ -65,6 +71,15 @@ const localImage = getLocalImage(site.benchImageUrl);
   <h2>Info</h2>
   <ul>
     <li>Status: {site.benchStatus}</li>
+    {
+      site.checkedLast && checkedLast && (
+        <li>
+          Last checked:{" "}
+          <time datetime={site.checkedLast.toISOString()}>{checkedLast} PT</time>
+        </li>
+      )
+    }
+    {site.checkedStatus && <li>Checked status: {site.checkedStatus}</li>}
     <li>
       Adopted?
       <em>{site.adopted ? "Yes" : "No!"}</em>
@@ -213,11 +228,10 @@ const localImage = getLocalImage(site.benchImageUrl);
 
 <script>
   const now = new Date();
-  now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
 
   const upkeepAnchor = document.getElementById("upkeep-link")! as HTMLAnchorElement;
   const upkeepUrl = new URL(import.meta.env.PUBLIC_FORM_UPKEEP);
   upkeepUrl.searchParams.append("entry.2039536821", upkeepAnchor.dataset.siteId!);
-  upkeepUrl.searchParams.append("entry.154209678", now.toISOString().slice(0, 19));
+  upkeepUrl.searchParams.append("entry.154209678", now.toISOString());
   upkeepAnchor.href = upkeepUrl.toString();
 </script>
